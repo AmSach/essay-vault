@@ -1,5 +1,5 @@
 import { db } from "@/db";
-import { essays } from "@/db/schema";
+import { essays, comments } from "@/db/schema";
 import { eq, desc } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { GraduationCap, Quote, MessageSquare } from "lucide-react";
@@ -13,7 +13,7 @@ export default async function EssayPage({ params }: { params: { id: string } }) 
     with: {
       profile: true,
       comments: {
-        orderBy: [desc(essays.createdAt)], // This should be comments.createdAt, fixing in schema
+        orderBy: [desc(comments.createdAt)],
       }
     }
   });
